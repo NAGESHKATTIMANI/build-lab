@@ -7,16 +7,22 @@ env/
 __pycache__/
 *.py[cod]
 
-# Environment variables and secrets
+# Environment variables
 .env
 .env.*
+!.env.example
 
 # IDE
 .vscode/
 
 # Testing
 .pytest_cache/
+.pytest_tmp/
 .coverage
+
+# Personal data
+data/*.xlsx
+data/backups/
 
 # OS files
 .DS_Store
