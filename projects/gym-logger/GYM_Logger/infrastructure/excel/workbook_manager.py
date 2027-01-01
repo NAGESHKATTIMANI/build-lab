@@ -36,12 +36,13 @@ class WorkbookManager:
         self.initialize()
         return reader(self._load())
 
-    def write(self, mutator: Callable[[OpenpyxlWorkbook], None]) -> None:
+    def write(self, mutator: Callable[[OpenpyxlWorkbook], object]) -> object:
         self.initialize()
         self.backups.create_backup()
         workbook = self._load()
-        mutator(workbook)
+        result = mutator(workbook)
         self._atomic_save(workbook)
+        return result
 
     def _load(self) -> OpenpyxlWorkbook:
         return load_workbook(self.path)

@@ -19,7 +19,7 @@ pytest
 
 ## Current scope
 
-Editing/deleting, advanced use-case workflows, and analytics remain future work. The current simple Streamlit UI includes a dashboard, workout logging, body tracking, and exercise-library management.
+Advanced use-case workflows and analytics remain future work. The current simple Streamlit UI includes a dashboard, workout logging, body tracking, and exercise-library management, including deletion of exercises without workout history.
 
 ## Run the simple UI
 
