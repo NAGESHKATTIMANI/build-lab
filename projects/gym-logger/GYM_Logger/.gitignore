@@ -1,0 +1,29 @@
+# Python virtual environments
+venv/
+.venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# IDE
+.vscode/
+
+# Testing
+.pytest_cache/
+.pytest_tmp/
+.coverage
+
+# Personal data
+data/*.xlsx
+data/backups/
+
+# OS files
+.DS_Store
+Thumbs.db
