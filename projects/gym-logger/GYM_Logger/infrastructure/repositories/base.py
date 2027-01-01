@@ -28,6 +28,9 @@ class ExerciseRepository(ABC):
     def get(self, exercise_id: UUID) -> Exercise | None: ...
 
     @abstractmethod
+    def delete(self, exercise_id: UUID) -> bool: ...
+
+    @abstractmethod
     def list_all(self) -> list[Exercise]: ...
 
 

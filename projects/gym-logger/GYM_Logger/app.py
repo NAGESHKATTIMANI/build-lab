@@ -26,11 +26,9 @@ def repositories():
     settings = Settings.from_environment(Path(__file__).resolve().parent)
     manager = WorkbookManager(settings.data_path, settings.backup_retention)
     exercise_repo = ExcelExerciseRepository(manager)
-    existing = {item.exercise_name.casefold() for item in exercise_repo.list_all()}
-    for name, muscle_group, equipment in DEFAULT_EXERCISES:
-        if name.casefold() not in existing:
+    if not exercise_repo.list_all():
+        for name, muscle_group, equipment in DEFAULT_EXERCISES:
             exercise_repo.add(Exercise(exercise_name=name, muscle_group=muscle_group, equipment=equipment))
-            existing.add(name.casefold())
     return (
         ExcelWorkoutRepository(manager, exercise_repo),
         exercise_repo,
@@ -134,6 +132,21 @@ def exercise_library() -> None:
     current = exercises.list_all()
     if current:
         st.dataframe(pd.DataFrame([item.model_dump(mode="json") for item in current]), use_container_width=True, hide_index=True)
+        st.subheader("Delete an exercise")
+        st.caption("Exercises with workout history cannot be deleted so your past workouts remain intact.")
+        for exercise in current:
+            details = f"{exercise.exercise_name} · {exercise.muscle_group} · {exercise.equipment}"
+            info, action = st.columns([5, 1])
+            info.write(details)
+            if action.button("Delete", key=f"delete_exercise_{exercise.exercise_id}"):
+                try:
+                    if exercises.delete(exercise.exercise_id):
+                        st.success(f"Deleted {exercise.exercise_name}.")
+                        st.rerun()
+                    else:
+                        st.warning("Exercise was not found.")
+                except Exception as exc:
+                    st.error(f"Could not delete exercise: {exc}")
 
 
 page = st.sidebar.radio("Navigation", ["Dashboard", "Log workout", "Body tracking", "Exercise library"])

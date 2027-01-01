@@ -46,6 +46,22 @@ class ExcelExerciseRepository(ExerciseRepository):
         return next((Exercise.model_validate(row) for row in self.manager.read(
             lambda wb: list(_rows(wb["exercise_library"]))) if row["exercise_id"] == str(exercise_id)), None)
 
+    def delete(self, exercise_id: UUID) -> bool:
+        def remove(workbook: Any) -> bool:
+            exercise_id_value = str(exercise_id)
+            logs_sheet = workbook["exercise_logs"]
+            if any(row["exercise_id"] == exercise_id_value for row in _rows(logs_sheet)):
+                raise ValueError("Cannot delete an exercise that has workout history")
+
+            sheet = workbook["exercise_library"]
+            for row_number in range(sheet.max_row, 1, -1):
+                if sheet.cell(row=row_number, column=1).value == exercise_id_value:
+                    sheet.delete_rows(row_number)
+                    return True
+            return False
+
+        return self.manager.write(remove)
+
     def list_all(self) -> list[Exercise]:
         return [Exercise.model_validate(row) for row in self.manager.read(
             lambda wb: list(_rows(wb["exercise_library"]))) ]
